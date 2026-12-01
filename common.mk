@@ -38,7 +38,10 @@ PRODUCT_PACKAGES += \
     WifiResTarget
 
 # A/B
+MOTOROLA_USES_VIRTUAL_AB ?= true
+ifeq ($(MOTOROLA_USES_VIRTUAL_AB),true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+endif
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
