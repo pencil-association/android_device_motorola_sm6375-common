@@ -123,6 +123,9 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
     init.qti.display_boot.rc \
     init.qti.display_boot.sh \
+    vendor.qti.hardware.display.color-V1-ndk.vendor \
+    vendor.qti.hardware.display.config-V5-ndk.vendor \
+    vendor.qti.hardware.display.config-V7-ndk.vendor \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.memtrack-service
@@ -306,7 +309,8 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/sm6375-6.1 \
     hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr \
     hardware/qcom-caf/wlan/qcwcn \
-    hardware/motorola
+    hardware/motorola \
+    vendor/qcom/opensource/commonsys-intf/display
 
 # Telephony
 PRODUCT_PACKAGES += \

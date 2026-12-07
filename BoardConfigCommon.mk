@@ -96,6 +96,8 @@ TARGET_USES_DISPLAY_RENDER_INTENTS := true
 TARGET_USES_GRALLOC4 := true
 TARGET_USES_HWC2 := true
 TARGET_GRALLOC_HANDLE_HAS_UBWCP_FORMAT := false
+$(call soong_config_set_bool,qtidisplay,gralloc_handle_has_reserved_size,true)
+$(call soong_config_set_bool,qtidisplay,gralloc_handle_has_custom_content_md_reserved_size,true)
 TARGET_ENABLE_MEDIADRM_64 := true
 
 # Filesystem
