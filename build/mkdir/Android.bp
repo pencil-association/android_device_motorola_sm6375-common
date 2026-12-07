@@ -1,0 +1,7 @@
+bootstrap_go_package {
+    name: "soong-sedona-mkdir",
+    pkgPath: "sedona/soong/mkdir",
+    deps: ["soong-android"],
+    srcs: ["init.go", "mkdir.go"],
+    pluginFor: ["soong_build"],
+}
