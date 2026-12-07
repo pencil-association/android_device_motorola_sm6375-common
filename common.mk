@@ -311,6 +311,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/lineage/compat \
     hardware/qcom-caf/sm6375-6.1 \
     hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr \
+    hardware/qcom-caf/wlan \
     hardware/qcom-caf/wlan/qcwcn \
     hardware/motorola \
     vendor/qcom/opensource/commonsys-intf/display
@@ -381,6 +382,7 @@ PRODUCT_PACKAGES += \
     libkeystore-wifi-hidl \
     wpa_cli \
     hostapd \
+    libcld80211 \
     libwifi-hal-ctrl \
     libwifi-hal-qcom \
     wpa_supplicant \
