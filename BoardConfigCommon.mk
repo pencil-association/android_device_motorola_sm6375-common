@@ -87,6 +87,7 @@ AUDIO_FEATURE_ENABLED_INSTANCE_ID := true
 # The legacy HAL uses the GKI snd_codec layout (techpack compressed formats)
 # and HAL 7.1.
 AUDIO_FEATURE_ENABLED_GKI := true
+$(call soong_config_set,qtiaudio,feature_gki,$(AUDIO_FEATURE_ENABLED_GKI))
 AUDIO_FEATURE_ENABLED_HAL_V7 := true
 
 # Display
