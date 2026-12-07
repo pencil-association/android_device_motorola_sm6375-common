@@ -34,6 +34,7 @@ TARGET_PREBUILT_KERNEL := $(KERNEL_PREBUILT_PATH)/Image
 TARGET_KERNEL_SOURCE := $(KERNEL_PREBUILT_PATH)/kernel-headers
 TARGET_KERNEL_CONFIG := fogos_prebuilt_defconfig
 TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PREBUILT_PATH)/kernel-uapi-headers.tar.gz
+$(call soong_config_set,qcom_kernel,prebuilt_header_module,$(TARGET_DEVICE)_prebuilt_kernel_includes)
 TARGET_BOARD_KERNEL_HEADERS := $(KERNEL_PREBUILT_PATH)/kernel-headers
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PREBUILT_PATH)/dtb
 BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PREBUILT_PATH)/dtbo.img
