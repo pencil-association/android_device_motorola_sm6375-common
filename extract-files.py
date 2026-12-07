@@ -110,7 +110,9 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libbinder_shim.so'),
     'vendor/etc/seccomp_policy/qcrilnr@2.0.policy': blob_fixup()
         .add_line_if_missing('getppid: 1')
-        .add_line_if_missing('uname: 1'),
+        .add_line_if_missing('uname: 1')
+        # Bionic implements execve via execveat(AT_FDCWD, ..., 0).
+        .add_line_if_missing('execveat: arg0 == -100 && arg4 == 0 || arg0 == 0xffffff9c && arg4 == 0'),
     'vendor/etc/seccomp_policy/imsrtp.policy': blob_fixup()
         .add_line_if_missing('getppid: 1')
         .add_line_if_missing('getdents64: 1')
