@@ -27,7 +27,6 @@ PRODUCT_PACKAGES += \
     FrameworksResTarget \
     LineageApertureAppCommon \
     LineageSdkOverlayCommon \
-    LineageSettingsProviderOverlayCommon \
     NcmTetheringOverlay \
     SettingsProviderResCommon \
     SettingsResCommon \
@@ -36,6 +35,10 @@ PRODUCT_PACKAGES += \
     TelephonyResProduct \
     WifiResCommon \
     WifiResTarget
+
+ifneq ($(TARGET_PRODUCT),cipher_fogos)
+PRODUCT_PACKAGES += LineageSettingsProviderOverlayCommon
+endif
 
 # A/B
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
