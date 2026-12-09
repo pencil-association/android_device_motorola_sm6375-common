@@ -1,0 +1,11 @@
+type vendor_hal_dms, domain;
+type vendor_hal_dms_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_hal_dms)
+hal_server_domain(vendor_hal_dms, hal_audio)
+binder_use(vendor_hal_dms)
+add_service(vendor_hal_dms, vendor_hal_dms_service)
+
+allow vendor_hal_dms self:binder call;
+allow vendor_hal_dms vendor_dolby_data_file:dir create_dir_perms;
+allow vendor_hal_dms vendor_dolby_data_file:file create_file_perms;

@@ -12,7 +12,10 @@ filegroup {
 
 genrule {
     name: "qcril_config_database",
-    enabled: true,
+    enabled: select(soong_config_variable("sm6375_common", "legacy_vendor_stack"), {
+        "false": false,
+        default: true,
+    }),
     srcs: [
         "//vendor/motorola/sm6375-common:proprietary_rildb_other_sql_files",
         "//vendor/motorola/sm6375-common:proprietary_rildb_ecc_sql_files",
@@ -28,6 +31,10 @@ genrule {
 
 prebuilt_etc {
     name: "qcrilNrDb_vendor",
+    enabled: select(soong_config_variable("sm6375_common", "legacy_vendor_stack"), {
+        "false": false,
+        default: true,
+    }),
     filename: "qcrilNr.db",
     src: ":qcril_config_database",
     relative_install_path: "qcril_database",

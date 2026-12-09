@@ -15,5 +15,4 @@ persist.vendor.overlay.izat.optin=rro
 ril.subscription.types=NV,RUIM
 ro.radio.device_type=1
 ro.telephony.default_network=26,26
-ro.vendor.use_data_netmgrd=true
 telephony.lteOnCdmaDevice=1

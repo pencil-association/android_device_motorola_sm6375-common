@@ -46,7 +46,7 @@ on early-init
     # execution of vendor.oem-hw-sh to set
     # required properties.
     setprop ro.carrier ${ro.boot.carrier}
-    setprop ro.sf.lcd_density 280
+    setprop ro.sf.lcd_density ${ro.boot.lcd_density:-280}
     setprop ro.vendor.fsg-id ${ro.boot.fsg-id}
     setprop ro.vendor.hw.device ${ro.boot.device}
     setprop ro.vendor.hw.hwrev ${ro.boot.hwrev}
