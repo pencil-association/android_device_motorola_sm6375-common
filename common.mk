@@ -422,6 +422,10 @@ PRODUCT_PACKAGES += \
     firmware_wlan_adrastea_qcom_cfg_symlink \
     firmware_wlan_adrastea_mot_cfg_symlink \
     firmware_wlan_adrastea_mac_symlink
+ifeq ($(filter %_corfur,$(TARGET_PRODUCT)),)
+PRODUCT_PACKAGES += \
+    firmware_bdwlan_symlink
+endif
 PRODUCT_COPY_FILES += \
     external/wireless-regdb/regulatory.db:$(TARGET_COPY_OUT_VENDOR)/firmware/regulatory.db \
     external/wireless-regdb/regulatory.db.p7s:$(TARGET_COPY_OUT_VENDOR)/firmware/regulatory.db.p7s

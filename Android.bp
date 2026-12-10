@@ -41,6 +41,20 @@ install_symlink {
     symlink_target: "/mnt/vendor/persist/wlan_mac.bin",
 }
 
+install_symlink {
+    name: "firmware_bdwlan_symlink",
+    vendor: true,
+    installed_location: "firmware/bdwlan.bin",
+    symlink_target: select(soong_config_variable("sm6375_common", "bdwlan_board"), {
+        "bangkk": "/vendor/firmware_mnt/image/bdwlan_bangkk_ipa.bin",
+        "corfur": "/vendor/firmware_mnt/image/bdwlan_corfur_ipa.bin",
+        "fogos": "/vendor/firmware_mnt/image/bdwlan_fogos_ipa.bin",
+        "malmo": "/vendor/firmware_mnt/image/bdwlan_malmo_ipa.bin",
+        "rhodep": "/vendor/firmware_mnt/image/bdwlan_rhodep_ipa.bin",
+        default: "/vendor/firmware_mnt/image/bdwlan.bin",
+    }),
+}
+
 sh_binary {
     name: "init.mmi.hw.sh",
     src: "rootdir/bin/init.mmi.hw.sh",
