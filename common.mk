@@ -120,9 +120,12 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti.recovery
 
 # Camera
+SM6375_CAMERA_LEGACY_HIDL ?= true
+ifeq ($(SM6375_CAMERA_LEGACY_HIDL),true)
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64
+endif
 
 # Device ID attestation
 PRODUCT_COPY_FILES += \
