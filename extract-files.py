@@ -5,6 +5,8 @@
 #
 
 import os
+import re
+from io import StringIO
 
 from extract_utils.fixups_blob import (
     blob_fixup,
@@ -174,6 +176,36 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 
+# A Make guard alone still exports conflicting modules to Soong. Capture
+# just this list's Blueprint output, leaving shared modules untouched.
+def add_legacy_list(filename):
+    def begin(ctx, packages):
+        nonlocal output
+        output, ctx.bp_out = ctx.bp_out, StringIO()
+
+    def end(ctx, packages):
+        generated = ctx.bp_out.getvalue()
+        ctx.bp_out = output
+        # Filegroups are referenced by fully qualified paths and have no
+        # enabled property. They must remain available for QCRIL genrules.
+        ctx.bp_out.write(re.sub(
+            r'^(?!filegroup )\w+ \{\n    name: "[^"\n]+",\n',
+            r'''\g<0>    enabled: select(soong_config_variable("sm6375_common", "legacy_vendor_stack"), {
+        "false": false,
+        default: true,
+    }),
+''',
+            generated,
+            flags=re.MULTILINE,
+        ))
+
+    output = None
+    blobs = module.add_proprietary_file(filename)
+    blobs.add_copy_files_guard('SM6375_LEGACY_VENDOR_STACK', 'false', invert=True)
+    blobs.add_pre_post_makefile_generation_fn(begin, end)
+    return blobs
+
+
 module = ExtractUtilsModule(
     'sm6375-common',
     'motorola',
@@ -188,12 +220,13 @@ source = os.environ.get('SM6375_BLOB_SOURCE', 'all')
 if source not in ('all', 'stock', 'malmo'):
     raise ValueError('SM6375_BLOB_SOURCE must be all, stock, or malmo')
 if source in ('all', 'stock'):
-    module.add_proprietary_file('proprietary-files.txt')
+    add_legacy_list('proprietary-files.txt')
+    module.add_proprietary_file('proprietary-files-stock-shared.txt')
 if source in ('all', 'malmo'):
     module.add_proprietary_file('proprietary-files-malmo.txt')
-    module.add_proprietary_file('proprietary-files-malmo-legacy.txt')
+    add_legacy_list('proprietary-files-malmo-legacy.txt')
 # Pinned veux Codec2 for the legacy video driver; kept on every extraction.
-module.add_proprietary_file('proprietary-files-veux.txt')
+add_legacy_list('proprietary-files-veux.txt')
 
 if __name__ == '__main__':
     ExtractUtils.device(module).run()
