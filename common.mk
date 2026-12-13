@@ -357,8 +357,10 @@ PRODUCT_PACKAGES += \
     qti_telephony_utils_prd.xml \
     telephony-ext
 
+ifeq ($(SM6375_LEGACY_VENDOR_STACK),true)
 PRODUCT_PACKAGES += \
     qcrilNrDb_vendor
+endif
 
 PRODUCT_BOOT_JARS += \
     telephony-ext
