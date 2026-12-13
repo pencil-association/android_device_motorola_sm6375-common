@@ -188,13 +188,22 @@ def add_legacy_list(filename):
         ctx.bp_out = output
         # Filegroups are referenced by fully qualified paths and have no
         # enabled property. They must remain available for QCRIL genrules.
-        ctx.bp_out.write(re.sub(
-            r'^(?!filegroup )\w+ \{\n    name: "[^"\n]+",\n',
-            r'''\g<0>    enabled: select(soong_config_variable("sm6375_common", "legacy_vendor_stack"), {
+        # Soong resolves dependencies of other devices' prebuilts too.
+        # Keep these libraries visible, but only package them on legacy boards.
+        dependencies = {'libC2D2', 'libsnsapi-stock', 'vendor.qti.hardware.vpp@1.2'}
+
+        def guard(match):
+            if match.group(1) in dependencies:
+                return match.group(0)
+            return match.group(0) + """    enabled: select(soong_config_variable("sm6375_common", "legacy_vendor_stack"), {
         "false": false,
         default: true,
     }),
-''',
+"""
+
+        ctx.bp_out.write(re.sub(
+            r'^(?!filegroup )\w+ \{\n    name: "([^"\n]+)",\n',
+            guard,
             generated,
             flags=re.MULTILINE,
         ))
