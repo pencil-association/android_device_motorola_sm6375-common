@@ -31,12 +31,19 @@ on early-init
 on init
     write /sys/class/backlight/panel0-backlight/brightness 200
     setprop sys.usb.configfs 1
+    start vendor.cargarmods
 
+service vendor.cargarmods /system/bin/sh /system/bin/cargar_modulos.sh
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
+
+# USB peripheral mode & UDC binding are handled asynchronously by cargar_modulos.sh
+# once sc8541_mmi_iio unblocks 4e00000.ssusb; avoid blocking init with wait timeouts.
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-4e00000.ssusb}/mode
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-4e00000.ssusb}/mode peripheral
-    wait /sys/class/udc/${ro.boot.usbcontroller} 1
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice:-4804000.ufshc}
