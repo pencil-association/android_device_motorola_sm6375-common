@@ -55,3 +55,7 @@ on fs
 
 on property:dev.mnt.blk.firmware=*
     write /sys/kernel/boot_adsp/boot 1
+
+on boot
+    # Start early_hal services (notably vendor.boot-qti required by fastbootd)
+    class_start early_hal
