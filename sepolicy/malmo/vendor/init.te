@@ -1,0 +1,2 @@
+# Bind the eUICC permission XML only on eSIM-capable hardware.
+allow init vendor_configs_file:file mounton;
