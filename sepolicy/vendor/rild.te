@@ -5,3 +5,6 @@ get_prop(rild, vendor_persist_rcs_prop)
 
 # Thermal mitigation callbacks from thermal-engine
 unix_socket_connect(rild, vendor_thermal, vendor_thermal-engine)
+
+# Allow creating MDM state files (e.g. oma_dm_update) under /mnt/vendor/persist/mdm
+allow rild vendor_persist_mdm_file:file create_file_perms;
