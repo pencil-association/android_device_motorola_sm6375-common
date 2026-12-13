@@ -1,0 +1,15 @@
+# JIIOV optical UDFPS sysfs nodes
+genfscon sysfs /devices/platform/soc/soc:jiiov_fp/netlink_event    u:object_r:vendor_sysfs_fingerprint:s0
+genfscon sysfs /devices/platform/soc/soc:jiiov_fp/wakeup           u:object_r:sysfs_wakeup:s0
+
+# Goodix optical UDFPS wakeup node
+genfscon sysfs /devices/platform/soc/soc:goodix_fp/wakeup          u:object_r:sysfs_wakeup:s0
+
+# Panel vendor / DC dimming / touchscreen info nodes
+genfscon sysfs /devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelVer      u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelId       u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelSupplier u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/5e00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelDC       u:object_r:vendor_sysfs_graphics:s0
+
+# AW86927 haptic vibrator LED sysfs node
+genfscon sysfs /devices/platform/soc/4cc0000.qcom,qupv3_1_geni_se/4c88000.i2c/i2c-1/1-005a/leds/vibrator u:object_r:sysfs_leds:s0

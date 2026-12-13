@@ -1,0 +1,9 @@
+recovery_only(`
+  allow recovery self:global_capability_class_set sys_module;
+  allow recovery { rootfs vendor_file system_file }:system module_load;
+  r_dir_file(recovery, vendor_file)
+  allow recovery sysfs:dir r_dir_perms;
+  allow recovery sysfs:file rw_file_perms;
+  allow recovery configfs:dir r_dir_perms;
+  allow recovery configfs:file rw_file_perms;
+')

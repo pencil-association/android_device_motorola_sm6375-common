@@ -1,0 +1,2 @@
+# Set by SystemUI while the UDFPS overlay is shown, read by vendor fodbridge
+system_public_prop(udfps_prop)

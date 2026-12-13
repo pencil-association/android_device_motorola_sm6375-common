@@ -1,0 +1,10 @@
+# Goodix fingerprint debug/calibration properties
+vendor.goodix.debug.dump_data            u:object_r:vendor_goodix_prop:s0
+vendor.goodix.debug.dump_bigdata_data    u:object_r:vendor_goodix_prop:s0
+vendor.goodix.dump_talog_data            u:object_r:vendor_goodix_prop:s0
+vendor.gf.debug.dump_data                u:object_r:vendor_goodix_prop:s0
+vendor.gf.debug.dump_bigdata_data        u:object_r:vendor_goodix_prop:s0
+vendor.gf.debug.dump_talog_data          u:object_r:vendor_goodix_prop:s0
+vendor.gf.debug.whitebox.enabled         u:object_r:vendor_goodix_prop:s0
+persist.vendor.sys.fp.dump_data          u:object_r:vendor_goodix_prop:s0
+persist.vendor.fingerprint.disable.study u:object_r:vendor_goodix_prop:s0

@@ -1,0 +1,7 @@
+# chown/chmod of netlink_event in fodbridge.rc
+allow vendor_init vendor_sysfs_fingerprint:file { getattr setattr };
+
+# init.mmi.overlay.rc: activar zero tap y doble toque en /sys/class/touchscreen/primary/gesture
+allow vendor_init vendor_sysfs_touchpanel:dir r_dir_perms;
+allow vendor_init vendor_sysfs_touchpanel:lnk_file read;
+allow vendor_init vendor_sysfs_touchpanel:file w_file_perms;

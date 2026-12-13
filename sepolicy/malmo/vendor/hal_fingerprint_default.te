@@ -1,0 +1,30 @@
+# Allow stock fingerprint HALs to access calibration files in /mnt/vendor/persist
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default vendor_persist_fps_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_persist_fps_file:file create_file_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:file create_file_perms;
+
+# Allow optical UDFPS HAL to toggle HBM via Motorola AIDL display panel service
+binder_call(hal_fingerprint_default, hal_display_panel_default)
+allow hal_fingerprint_default hal_display_panel_service:service_manager find;
+
+# Allow JIIOV HAL to read /sys/class/drm/card0-DSI-1/panelSupplier
+allow hal_fingerprint_default sysfs_graphics:dir search;
+rw_dir_file(hal_fingerprint_default, vendor_sysfs_graphics)
+
+# Goodix HAL: vendor AIDL daemon & test services
+add_service(hal_fingerprint_default, vendor_hal_goodix_aidl)
+add_service(hal_fingerprint_default, hal_fingerprint_test_service)
+allow hal_fingerprint_default hal_fingerprint_test_service:service_manager find;
+allow hal_fingerprint_default vendor_hal_goodix_aidl:service_manager find;
+
+# Goodix HAL: touchscreen fp_event, panel0-backlight brightness, data/persist, power/battery
+allow hal_fingerprint_default vendor_sysfs_touchpanel:dir r_dir_perms;
+allow hal_fingerprint_default vendor_sysfs_touchpanel:file rw_file_perms;
+allow hal_fingerprint_default sysfs_leds:dir r_dir_perms;
+allow hal_fingerprint_default sysfs_leds:file rw_file_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:dir create_dir_perms;
+hal_client_domain(hal_fingerprint_default, hal_power)
+r_dir_file(hal_fingerprint_default, sysfs_batteryinfo)
+allow hal_fingerprint_default gpu_device:dir search;
+set_prop(hal_fingerprint_default, vendor_goodix_prop)

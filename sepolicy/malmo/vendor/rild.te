@@ -1,0 +1,2 @@
+# Allow creating MDM state files (e.g. oma_dm_update) under /mnt/vendor/persist/mdm
+allow rild vendor_persist_mdm_file:file create_file_perms;

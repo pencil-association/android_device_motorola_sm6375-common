@@ -1,0 +1,7 @@
+com.motorola.hardware.display.panel.IDisplayPanel/default    u:object_r:hal_display_panel_service:s0
+
+# Goodix & Motorola fingerprint extension / test AIDL services
+com.motorola.hardware.biometric.fingerprint.IMotoFodSensorTest/default        u:object_r:hal_fingerprint_test_service:s0
+com.motorola.hardware.biometric.fingerprint.IMotoCaptiveSensorTest/default    u:object_r:hal_fingerprint_test_service:s0
+com.motorola.hardware.biometric.fingerprint.IMotoFpsNavigate/default          u:object_r:hal_fingerprint_test_service:s0
+vendor.goodix.hardware.biometrics.fingerprint.IGoodixFingerprintDaemon/default u:object_r:vendor_hal_goodix_aidl:s0
