@@ -191,6 +191,7 @@ if source in ('all', 'stock'):
     module.add_proprietary_file('proprietary-files.txt')
 if source in ('all', 'malmo'):
     module.add_proprietary_file('proprietary-files-malmo.txt')
+    module.add_proprietary_file('proprietary-files-malmo-legacy.txt')
 # Pinned veux Codec2 for the legacy video driver; kept on every extraction.
 module.add_proprietary_file('proprietary-files-veux.txt')
 
