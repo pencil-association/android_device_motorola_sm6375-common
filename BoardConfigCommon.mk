@@ -166,6 +166,11 @@ ifeq ($(SM6375_AUDIO_LEGACY_APR),true)
 TARGET_VENDOR_PROP += $(COMMON_PATH)/audio_legacy_vendor.prop
 endif
 
+ifeq ($(SM6375_LEGACY_VENDOR_STACK),true)
+TARGET_VENDOR_PROP += $(COMMON_PATH)/legacy_vendor.prop
+TARGET_SYSTEM_PROP += $(COMMON_PATH)/legacy_system.prop
+endif
+
 # Recovery
 BOARD_USES_RECOVERY_AS_BOOT := false
 BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT ?= true
