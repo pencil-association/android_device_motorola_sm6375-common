@@ -183,8 +183,9 @@ PRODUCT_COPY_FILES += \
 $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/hw/*.rc),\
         $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/$(notdir $f)))
 
+SM6375_RECOVERY_INIT ?= $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:recovery/root/init.recovery.qcom.rc
+    $(SM6375_RECOVERY_INIT):recovery/root/init.recovery.qcom.rc
 
 # IPACM
 PRODUCT_PACKAGES += \
