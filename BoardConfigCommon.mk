@@ -80,6 +80,8 @@ AB_OTA_PARTITIONS += \
     vendor_boot \
     vendor_dlkm
 
+SM6375_AUDIO_LEGACY_APR ?= true
+ifeq ($(SM6375_AUDIO_LEGACY_APR),true)
 # Audio: legacy APR/Q6 stack with the stock ADSP
 AUDIO_FEATURE_ENABLED_GEF_SUPPORT := true
 AUDIO_FEATURE_ENABLED_INSTANCE_ID := true
@@ -87,6 +89,7 @@ AUDIO_FEATURE_ENABLED_INSTANCE_ID := true
 # and HAL 7.1.
 AUDIO_FEATURE_ENABLED_GKI := true
 AUDIO_FEATURE_ENABLED_HAL_V7 := true
+endif
 
 # Display
 TARGET_USES_COLOR_METADATA := true
