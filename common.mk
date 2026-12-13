@@ -3,6 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+SM6375_LEGACY_VENDOR_STACK ?= true
+$(call soong_config_set,sm6375_common,legacy_vendor_stack,$(SM6375_LEGACY_VENDOR_STACK))
+
 # Partitions
 PRODUCT_PACKAGES += \
     vendor_bt_firmware_mountpoint \
@@ -297,8 +300,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/hotword-hiddenapi-package-whitelist.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/hotword-hiddenapi-package-whitelist.xml
 
-SM6375_LEGACY_VENDOR_STACK ?= true
-$(call soong_config_set,sm6375_common,legacy_vendor_stack,$(SM6375_LEGACY_VENDOR_STACK))
 ifeq ($(SM6375_LEGACY_VENDOR_STACK),true)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/telephony_system-ext_privapp-permissions-qti.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/telephony_system-ext_privapp-permissions-qti.xml
