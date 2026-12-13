@@ -179,8 +179,6 @@ PRODUCT_COPY_FILES += \
 
 $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/hw/*.rc),\
         $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/$(notdir $f)))
-$(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/*.rc),\
-        $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/etc/init/$(notdir $f)))
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:recovery/root/init.recovery.qcom.rc
@@ -228,6 +226,9 @@ PRODUCT_COPY_FILES += \
 # NFC (Samsung sec_nfc). Device trees mask it on SKUs without a controller.
 SM6375_USES_SEC_NFC ?= true
 ifeq ($(SM6375_USES_SEC_NFC),true)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init/init.nfc.sec.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.nfc.sec.rc
+
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.sec \
     com.android.nfc_extras \
