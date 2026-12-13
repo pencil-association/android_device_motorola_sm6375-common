@@ -238,6 +238,9 @@ persist.vendor.sensors.support_direct_channel=false
 # USB
 vendor.usb.diag.func.name=ffs
 
+# Vendor partition prefix for stock blobs reading /vendor/fsg
+ro.vendor.build.vendorprefix=/vendor
+
 # Keep CamX on the board camera tables instead of its two-camera AOSP fallback.
 ro.vendor.qti.va_aosp.support=1
 
