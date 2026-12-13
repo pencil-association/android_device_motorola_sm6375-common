@@ -51,6 +51,14 @@ vendor/lib64/libtestutils.so
 vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libvmfilexfer.so
 
+# Graphics Adreno Firmware
+vendor/firmware/a630_sqe.fw
+vendor/firmware/gen6_3_25_0_zap.b00
+vendor/firmware/gen6_3_25_0_zap.b01
+vendor/firmware/gen6_3_25_0_zap.b02
+vendor/firmware/gen6_3_25_0_zap.elf
+vendor/firmware/gen6_3_25_0_zap.mdt
+
 # Graphics Adreno
 vendor/lib64/egl/eglSubDriverAndroid.so
 vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so
