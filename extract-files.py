@@ -206,7 +206,22 @@ def add_legacy_list(filename):
     return blobs
 
 
-module = ExtractUtilsModule(
+class CommonModule(ExtractUtilsModule):
+    def process(self, source, kang, no_cleanup, *args, **kwargs):
+        if not malmo_only:
+            return super().process(source, kang, no_cleanup, *args, **kwargs)
+
+        # Refresh only the lists extracted from this dump. Keep the stock
+        # and pinned veux files in place and generate all lists together.
+        lists = self.proprietary_files
+        try:
+            self.proprietary_files = malmo_lists
+            return super().process(source, kang, True, *args, **kwargs)
+        finally:
+            self.proprietary_files = lists
+
+
+module = CommonModule(
     'sm6375-common',
     'motorola',
     blob_fixups=blob_fixups,
@@ -216,15 +231,18 @@ module = ExtractUtilsModule(
     skip_main_proprietary_file=True,
 )
 
-source = os.environ.get('SM6375_BLOB_SOURCE', 'all')
+malmo_only = os.environ.get('SM6375_MALMO_DEVICE') == '1'
+source = 'all' if malmo_only else os.environ.get('SM6375_BLOB_SOURCE', 'all')
 if source not in ('all', 'stock', 'malmo'):
     raise ValueError('SM6375_BLOB_SOURCE must be all, stock, or malmo')
 if source in ('all', 'stock'):
     add_legacy_list('proprietary-files.txt')
     module.add_proprietary_file('proprietary-files-stock-shared.txt')
 if source in ('all', 'malmo'):
-    module.add_proprietary_file('proprietary-files-malmo.txt')
-    add_legacy_list('proprietary-files-malmo-legacy.txt')
+    malmo_lists = [
+        module.add_proprietary_file('proprietary-files-malmo.txt'),
+        add_legacy_list('proprietary-files-malmo-legacy.txt'),
+    ]
 # Pinned veux Codec2 for the legacy video driver; kept on every extraction.
 add_legacy_list('proprietary-files-veux.txt')
 
