@@ -7,6 +7,10 @@
 // forwards to it and adds C2StoreDmaBufUsageInfo to the store.
 cc_library_shared {
     name: "libqcodec2_shim",
+    enabled: select(soong_config_variable("sm6375_common", "legacy_vendor_stack"), {
+        "false": false,
+        default: true,
+    }),
     vendor: true,
     srcs: ["QC2StoreShim.cpp"],
     header_libs: [
