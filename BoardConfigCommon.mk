@@ -160,6 +160,9 @@ TARGET_ODM_PROP += $(COMMON_PATH)/odm.prop
 TARGET_PRODUCT_PROP += $(COMMON_PATH)/product.prop
 TARGET_SYSTEM_EXT_PROP += $(COMMON_PATH)/system_ext.prop
 TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
+ifeq ($(SM6375_AUDIO_LEGACY_APR),true)
+TARGET_VENDOR_PROP += $(COMMON_PATH)/audio_legacy_vendor.prop
+endif
 
 # Recovery
 BOARD_USES_RECOVERY_AS_BOOT := false
