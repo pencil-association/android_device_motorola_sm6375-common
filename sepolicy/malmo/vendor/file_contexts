@@ -1,7 +1,7 @@
 # Motorola AIDL display panel service
 /vendor/bin/hw/com\.motorola\.hardware\.display\.panel-service    u:object_r:hal_display_panel_default_exec:s0
 
-# JIIOV optical UDFPS bridge
+# Panel DC helper
 /vendor/bin/fodbridge    u:object_r:fodbridge_exec:s0
 
 # Goodix fingerprint data directory

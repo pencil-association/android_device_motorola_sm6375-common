@@ -2,22 +2,11 @@ type fodbridge, domain;
 type fodbridge_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(fodbridge)
 
-# Finger down/up keys
-allow fodbridge input_device:dir r_dir_perms;
-allow fodbridge input_device:chr_file r_file_perms;
-
-# touch_down / touch_up to the JIIOV driver
-allow fodbridge vendor_sysfs_fingerprint:dir search;
-allow fodbridge vendor_sysfs_fingerprint:file w_file_perms;
-
-# Local HBM and DC dimming through IDisplayPanel
+# Panel DC control through IDisplayPanel
 binder_use(fodbridge)
 binder_call(fodbridge, hal_display_panel_default)
 binder_call(hal_display_panel_default, fodbridge)
 allow fodbridge hal_display_panel_service:service_manager find;
-
-# sys.udfps.active / sys.udfps.touch / sys.udfps.zt set by SystemUI
-get_prop(fodbridge, udfps_prop)
 
 # fodbridge -c checks panelDC after setDcMode
 allow fodbridge sysfs_graphics:dir search;
