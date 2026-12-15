@@ -53,11 +53,10 @@ vendor/lib64/libvmfilexfer.so
 
 # Graphics Adreno Firmware
 vendor/firmware/a630_sqe.fw
-vendor/firmware/gen6_3_25_0_zap.b00
-vendor/firmware/gen6_3_25_0_zap.b01
-vendor/firmware/gen6_3_25_0_zap.b02
-vendor/firmware/gen6_3_25_0_zap.elf
-vendor/firmware/gen6_3_25_0_zap.mdt
+radio/image/gen6_3_25_0_zap.b00:vendor/firmware/gen6_3_25_0_zap.b00;TRYSRCFIRST|1f966d9754aa6b971d39f5b3d9637480e67aa3fe
+radio/image/gen6_3_25_0_zap.b01:vendor/firmware/gen6_3_25_0_zap.b01;TRYSRCFIRST|60a75ef5b2c8ef84083bfe35153164ab839b18b0
+radio/image/gen6_3_25_0_zap.b02:vendor/firmware/gen6_3_25_0_zap.b02;TRYSRCFIRST|4ae54047f9629f2470a5d58f3940c5eb51298b96
+radio/image/gen6_3_25_0_zap.mdt:vendor/firmware/gen6_3_25_0_zap.mdt;TRYSRCFIRST|e5ca507eeb60099c05ee26bd2ca8a36d89600175
 
 # Graphics Adreno
 vendor/lib64/egl/eglSubDriverAndroid.so
