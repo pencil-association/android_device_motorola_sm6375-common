@@ -577,8 +577,3 @@ on property:vendor.opengles.version=*
 #Set gpu available frequencies property
 on property:vendor.gpu.available_frequencies=*
     setprop ro.vendor.gpu.available_frequencies ${vendor.gpu.available_frequencies}
-
-# Keep the Qualcomm video Codec2 store stopped when hardware video is disabled
-# (SM6375_HW_VIDEO), matching the conditional VINTF declaration.
-on boot && property:ro.vendor.sm6375.hw_video=false
-    stop vendor-qti-media-c2-hal-1-0
