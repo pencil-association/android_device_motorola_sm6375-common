@@ -118,6 +118,9 @@ vendor/etc/media_codecs_blair.xml
 vendor/etc/media_codecs_performance_blair.xml
 vendor/etc/media_profiles_blair.xml
 
+# Media Firmware
+radio/image/venus_ecdsa.mbn:vendor/firmware/venus_ecdsa.mbn;TRYSRCFIRST|b20d9e18e70709eae4a491cbae9e9361551ded2c
+
 # VPP
 vendor/bin/hw/qconfigservice
 vendor/etc/init/qconfig.rc
