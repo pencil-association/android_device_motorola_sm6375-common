@@ -1,0 +1,33 @@
+From 9f0786c96e404ab4d2bda8aa4b897e89d758fd6c Mon Sep 17 00:00:00 2001
+From: TheImposter65 <xxxvishalxxx69@gmail.com>
+Date: Tue, 15 Dec 2026 22:11:36 +0000
+Subject: [PATCH] MediaCodecSource: Ignore input callbacks for surface encoders
+
+Surface-input encoders receive their buffers from GraphicBufferSource, so MediaCodecSource does not create a Puller. A vendor encoder can still report CB_INPUT_AVAILABLE; queuing that index calls feedEncoderInputBuffers and dereferences the null Puller.
+
+Ignore those callbacks before adding an input index. This leaves byte-buffer input unchanged and prevents the mediaserver crash identified in the Fogos 2026-12-16 bugreport and matching libstagefright symbols.
+
+Change-Id: I8d92b196988369de0da3e3d6215d0bf12391230e
+---
+ media/libstagefright/MediaCodecSource.cpp | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/media/libstagefright/MediaCodecSource.cpp b/media/libstagefright/MediaCodecSource.cpp
+index 53fc437..5a75229 100644
+--- a/media/libstagefright/MediaCodecSource.cpp
++++ b/media/libstagefright/MediaCodecSource.cpp
+@@ -951,6 +951,11 @@ void MediaCodecSource::onMessageReceived(const sp<AMessage> &msg) {
+         int32_t cbID;
+         CHECK(msg->findInt32("callbackID", &cbID));
+         if (cbID == MediaCodec::CB_INPUT_AVAILABLE) {
++            // Surface input is supplied by GraphicBufferSource and has no
++            // Puller. Some vendor encoders still report input availability.
++            if (mFlags & FLAG_USE_SURFACE_INPUT) {
++                break;
++            }
+             int32_t index;
+             CHECK(msg->findInt32("index", &index));
+ 
+-- 
+2.53.0
+
