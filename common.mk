@@ -67,12 +67,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries-qti.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/public.libraries-qti.txt
 
 # Audio
-# vendor/motorola/sm6375-common already provides the Malmo Dolby blobs; do not
-# inherit vendor/motorola/dolby/dolby-vendor.mk or Soong will fail with duplicate
-# namespace errors. Only include the Halcyon Dolby app and its Motorola overlay.
-PRODUCT_PACKAGES += \
-    HalcyonDolby \
-    HalcyonDolbyOverlayMotorola
+$(call inherit-product, vendor/motorola/dolby/dolby-vendor.mk)
 
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
 

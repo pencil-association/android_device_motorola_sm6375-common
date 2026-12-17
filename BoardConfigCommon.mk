@@ -109,7 +109,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 SM6375_DEVICE_MANIFEST_FILE ?= $(COMMON_PATH)/manifest.xml
-DEVICE_MANIFEST_FILE += vendor/motorola/dolby/manifest_codec2.xml
 
 ifeq ($(SM6375_LEGACY_VENDOR_STACK),true)
 DEVICE_MANIFEST_FILE += $(SM6375_DEVICE_MANIFEST_FILE)
